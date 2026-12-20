@@ -556,6 +556,12 @@ THEMES.forEach(t=>t.items.forEach((it,i)=>{it.key=t.id+'-'+String(i+1).padStart(
 
 /* ================= 玩法（含團體帶領要點與個別化調整） ================= */
 const MODES=[
+{id:'bomb',name:'地雷賓果',tag:'驚險',rule:'bomb',short:'牌堆裡藏了幾顆地雷。抽到地雷，有那一格的人連上下左右的標記一起被炸掉',prompt:'安全！有這一格的人蓋上',win:{t:'lines',k:1},call:'both',ppl:'2–30 人',time:'10–15 分',desc:'每一局系統會偷偷把幾張圖設成地雷，沒有人知道是哪幾張。抽到地雷時，卡片上有那一格的人，那一格和它上下左右的標記全部被炸掉；沒有那一格的人安全過關。',how:['照一般賓果抽卡、蓋格子','畫面出現「地雷！」時，先看自己卡片有沒有這一格','有：這一格不能蓋，它上下左右已經蓋的標記也要拿掉','沒有：安全，可以歡呼','先連成一條線的人賓果；抽完都沒人連線，蓋最多格的人贏'],lead:'每次抽卡前先帶大家喊「不要地雷！」，抽到時畫面會出現爆炸提示。前三張保證不是地雷，讓大家先有進度。對獎時系統會把被炸掉的格子扣掉。',adj:['怕被炸的孩子：改成只炸那一格，不炸鄰居','想更刺激：請孩子猜「下一張是不是地雷」，猜對多蓋一格','用可以拿起來的標記物，不要用筆畫']},
+{id:'fate',name:'命運賓果',tag:'驚喜',rule:'fate',short:'抽卡時會突然跳出命運卡：換位子、交換卡片、送一格、拿掉一格',prompt:'有這一格的人蓋上，下一張可能是命運卡！',win:{t:'lines',k:1},call:'both',ppl:'4–30 人',time:'10–15 分',desc:'照一般賓果抽卡，但牌堆裡混了命運卡，隨時會跳出來：全部的人換位子、跟旁邊交換卡片、每人送一格、每人拿掉一格、國王指定一格。快賓果的人可能突然被換走卡片。',how:['照一般賓果抽卡、蓋格子','跳出命運卡時，全體照卡片上的指示做','換位子或交換卡片時，標記留在卡片上不要動','先連成一條線的人賓果（看現在手上的那張卡）'],lead:'大約每三、四張會跳出一張命運卡。因為卡片會換人，請用可以留在卡片上的標記（貼紙、筆）。這個玩法盤面會被命運卡改變，對獎請直接看孩子手上的卡。',adj:['不適合換位子的團體：遇到「大風吹」改成把卡片往右傳','怕東西被拿走的孩子：先預告「卡片會旅行，等一下可能換到更好的」','行動不便的孩子：固定位子，由旁邊的人把卡片換過來']},
+{id:'charades',name:'比手畫腳',tag:'表演',rule:'secret',verb:'表演',short:'不說答案。一個人上台用動作表演，大家猜出來才能蓋',win:{t:'lines',k:1},call:'both',ppl:'4–30 人',time:'10–15 分',desc:'叫號台不念也不顯示答案。輪到的人上台偷看題目，用動作和表情表演（不能說話），台下猜出來之後，大家卡片上有的才能蓋。',how:['叫號台顯示輪到誰上台','請其他人閉上眼睛，按「給表演的人看」，題目只出現 3 秒','表演的人用動作表演，不能說話','有人猜對後按「公布答案」，大家一起蓋'],lead:'適合動物、動作、職業、交通工具、生活自理、情緒這些「演得出來」的主題。猜不出來時可以開放發出聲音。每題限 30 秒，維持節奏。',adj:['害羞的孩子：兩人一起上台，或由老師陪演','表演有困難：改成老師表演、全班猜','猜的人也算參與，不擅長表演的孩子可以專心猜']},
+{id:'draw',name:'你畫我猜',tag:'畫畫',rule:'secret',verb:'畫',short:'不說答案。一個人上台畫出來，大家猜出來才能蓋',win:{t:'lines',k:1},call:'both',ppl:'4–30 人',time:'10–15 分',desc:'跟比手畫腳一樣不公布答案，改成輪到的人在白板或大張紙上畫出來，台下看著圖一筆一筆出現來猜。',how:['叫號台顯示輪到誰上台','請其他人閉上眼睛，按「給表演的人看」，題目只出現 3 秒','上台的人在白板上畫，不能寫字、不能說話','有人猜對後按「公布答案」，大家一起蓋'],lead:'準備白板或海報紙和粗的筆。每題限 30–40 秒。畫得不像反而最好笑，先講好「畫得怪也沒關係」。',adj:['精細動作較弱：給粗蠟筆、大張紙，或由同伴握筆一起畫','長者與孩子：長者畫、孩子猜，再交換','不想畫的人可以改用比的']},
+{id:'wind',name:'大風吹賓果',tag:'換位子',short:'抽到的圖案，有的人蓋上之後站起來換位子，卡片留在桌上。最後坐在連線卡片前的人贏',prompt:'大風吹！有這一格的人蓋上，然後站起來換位子，卡片留在桌上！',win:{t:'lines',k:1},call:'both',ppl:'6–30 人',time:'8–12 分',desc:'卡片是「座位的」，不是「人的」。每抽一張，卡片上有這個圖案的人蓋上標記，然後全部站起來互換位子，卡片留在原位。你永遠不知道下一張會坐到哪張卡前面。',how:['每個座位放一張卡，卡片不能帶走','抽到的圖案，有的人先蓋上','蓋完的人站起來，跟其他站起來的人換位子','哪張卡先連成一條線，當時坐在它前面的人賓果'],lead:'老師喊「大風吹！吹有＿＿的人！」。只有一個人有時，他跟老師指定的人換。卡片固定在桌上（可用紙膠帶），名單可改成「第幾桌」方便對獎。',adj:['空間不夠：改成只把卡片往右傳一格','行動不便的孩子：他不動，由別人來跟他換卡片','容易搶位子起衝突：規定「用走的」，並指定換位路線']},
+{id:'toss',name:'丟沙包賓果',tag:'體能',rule:'team',shared:true,noneMsg:'把叫號圖卡印出來，在地上排成跟大卡一樣的方陣。兩隊輪流丟沙包，丟中哪一張、說出名稱，就在「做卡片」頁的大卡上佔下那一格。',short:'不叫號。圖卡排在地上，兩隊輪流丟沙包，丟中並說出名稱就佔一格，先連線的隊伍贏',win:{t:'lines',k:1},call:'none',ppl:'分 2 隊',time:'10–15 分',desc:'把叫號圖卡印出來排在地上當成大賓果卡。兩隊輪流派人丟沙包，丟中哪一張、說出它的名稱，就佔下那一格。要瞄準能連線的位置，也可以丟去擋對方。',how:['下載「叫號圖卡」印出來，照共用大卡的排列放在地上','兩隊輪流派一位丟沙包','丟中並說出名稱，老師在大卡上點那一格：一下紅隊、兩下藍隊','丟到已經被佔的格子不算，先連成一條線的隊伍贏'],lead:'距離依能力調整，在地上貼幾條不同遠近的起丟線。沒有沙包可以用襪子球、豆袋或瓶蓋。',adj:['坐輪椅或坐著丟都可以，起丟線拉近','還不會瞄準：改成滾球，球停在哪一張就算','不分隊：全班同一隊，挑戰在 10 次內連成兩條線']},
 {id:'anti',name:'不賓果',tag:'反轉',rule:'anti',short:'抽到一定要蓋。誰先連成一條線，誰就出局；留到最後的人贏',prompt:'有這一格的人一定要蓋，不能假裝沒看到！',win:{t:'lines',k:1},call:'both',ppl:'4–30 人',time:'8–15 分',desc:'規則整個反過來：抽到的格子一定要蓋，最先連成一條線的人出局，留到最後的人獲勝。',how:['抽到的圖案，卡片上有就一定要蓋','連成一條線（橫、直、斜）就出局，改當小幫手','剩下最後一位（或時間到還沒連線的人）獲勝'],lead:'大家會開始希望「不要抽到我的」，氣氛跟平常完全不同。出局的孩子請他當小裁判，幫忙檢查別人有沒有漏蓋。',adj:['怕輸的孩子：改成「出局的人加入加油團」，或兩人一組共用一張卡','時間不夠：抽滿 10 張就結束，還沒連線的人都算贏','3×3 很快出局，想玩久一點用 4×4 或 5×5']},
 {id:'bonus',name:'鄰居加碼',tag:'策略',rule:'bonus',short:'蓋上抽到的格子後，再從它的上下左右多蓋一格',prompt:'蓋上這一格，再從它的上、下、左、右選一格加碼！',win:{t:'lines',k:1},call:'both',ppl:'2–30 人',time:'5–10 分',desc:'抽到的格子蓋上之後，還可以從它的上下左右再選一格蓋。選哪一格由自己決定，要想一想哪一格離連線最近。',how:['抽到的圖案，卡片上有就蓋起來','再從這一格的上、下、左、右挑一格，也蓋起來','卡片上沒有這個圖案，這一輪就不能加碼','先連成一條線的人賓果'],lead:'每抽一張多等幾秒，問大家「你要加碼哪一格？為什麼？」。對獎時系統會判斷「有沒有可能賓果」，再看加碼的格子是不是都貼著抽到的格子。',adj:['還不會選的孩子：固定加碼「右邊那一格」','能力好的孩子：改成只能加碼斜角的格子','同一張卡每個人選的不一樣，適合練習做決定']},
 {id:'flip',name:'翻翻樂',tag:'燒腦',rule:'flip',short:'抽到的格子和它上下左右的鄰居全部「翻面」：沒蓋的蓋上，蓋了的拿掉',prompt:'這一格和它上、下、左、右的鄰居，全部翻面！',win:{t:'lines',k:1},call:'both',ppl:'2–20 人',time:'10–15 分',desc:'抽到的格子，連同它上下左右的鄰居一起「翻面」：原本沒蓋的蓋上，原本蓋著的反而要拿掉。快連線的時候可能被翻回去。',how:['抽到的圖案，卡片上有就找到那一格','那一格和它的上下左右，每一格都翻面','沒蓋的蓋上標記，已經蓋的把標記拿走','翻完之後有一條線全部蓋著，就賓果'],lead:'用可以拿起來的標記物（瓶蓋、圓片），不要用筆畫。第一次玩先用投影的卡片示範兩三張。對獎時系統會照抽卡順序算出正確的盤面。',adj:['先玩簡化版：只翻抽到的那一格和「右邊一格」','免費格不會被翻掉','適合國小中高年級或親子組，幼兒建議改「鄰居加碼」']},
@@ -605,60 +611,55 @@ const TIPS=['從 3×3、「圖＋字」開始，先讓孩子有成功經驗。',
 
 /* ================= 活動模板 ================= */
 const TEMPLATES=[
-{id:'class',name:'全班三種玩法闖關',who:'20–30 人，1 位老師＋1 位助教',time:'30 分鐘',theme:'vehicles',size:4,display:'both',hint:false,detect:true,big:false,groups:0,
- rounds:[{mode:'anti',call:'both'},{mode:'bonus',call:'both'},{mode:'score',call:'both'}],
- roles:['主持老師：叫號、宣布每一局的新規則','助教：巡場，用「對獎」核對，管理出局名單和積分榜'],
- script:[[3,'發卡片，說明今天三局的規則都不一樣'],[8,'第 1 局「不賓果」：抽到一定要蓋，先連線的人出局，出局的當小裁判'],[9,'第 2 局「鄰居加碼」：蓋上抽到的，再從上下左右選一格加碼'],[8,'第 3 局「積分賽」：固定抽 16 張，全部的人玩到最後，數誰的線最多'],[2,'問大家最喜歡哪一局、為什麼']],
- indiv:['換局時請大家把標記物全部拿起來，同一張卡可以玩三局','學習較慢的同學：個別化設定 3×3；「鄰居加碼」固定加碼右邊一格','怕輸的孩子：第 1 局可以兩人共用一張卡']},
-{id:'sped',name:'特教班・早療小團體',who:'3–8 位孩子＋1–2 位老師',time:'20 分鐘',theme:'animals',size:3,display:'both',hint:true,detect:true,big:true,groups:0,
- rounds:[{mode:'coop',call:'both'},{mode:'action',call:'both'},{mode:'memory',call:'both',batch:2}],
- roles:['主持老師：操作叫號台、帶動節奏','助教：坐在需要協助的孩子旁邊，用手指指認、協助蓋標記'],
- script:[[3,'打招呼，介紹今天的動物朋友（拿出 2–3 張大圖卡）'],[6,'第 1 局「合作大賓果」：全體共用投影的大卡，輪流上台點，一起蓋滿'],[5,'第 2 局「動作賓果」：每抽一張，先一起學那隻動物的動作再蓋'],[5,'第 3 局「記憶賓果」：一次只出 2 張，看完手放頭上，蓋住後才找'],[1,'每個人說一次「我做到了」']],
- indiv:['第 1 局沒有輸贏，適合先建立安全感','記憶賓果太難時，按「再看一次」讓畫面留著','口語好的孩子：個別化設定「只有字」']},
-{id:'family',name:'社區親子活動',who:'10–25 組家庭',time:'40 分鐘',theme:'community',size:4,display:'both',hint:false,detect:true,big:false,groups:0,
- rounds:[{mode:'turns',call:'both'},{mode:'flip',call:'both'},{mode:'team',call:'clue'}],
- roles:['主持人：叫號、帶動氣氛','工作人員 2 位：對獎、發小禮物','家長：陪孩子一起想策略'],
- script:[[5,'開場：介紹今天的「社區好鄰居」，一個家庭一張卡'],[10,'第 1 局「輪流喊」：每個家庭輪流選一個地方喊出來，由孩子開口'],[12,'第 2 局「翻翻樂」：抽到的格子和上下左右全部翻面，親子一起動腦'],[10,'第 3 局「紅藍搶答」：全場分兩隊，共用投影大卡，聽提示搶答佔格子'],[3,'頒獎、合照']],
- indiv:['名單用家庭名稱（例如「小明家」）','翻翻樂用瓶蓋或圓片當標記，才能拿起來','年紀小的家庭：翻翻樂改成只翻抽到的那格和右邊一格']},
-{id:'strategy',name:'動腦策略賽（中高年級）',who:'6–30 人',time:'35 分鐘',theme:'jobs',size:5,display:'both',hint:false,detect:true,big:false,groups:0,
- rounds:[{mode:'path',call:'both'},{mode:'flip',call:'both'},{mode:'anti',call:'both'}],
+{id:'class',name:'驚險刺激場',who:'全班 10–30 人，1 位老師＋1 位助教',time:'30 分鐘',theme:'vehicles',size:4,display:'both',hint:false,detect:true,big:false,groups:0,
+ rounds:[{mode:'bomb',call:'both'},{mode:'anti',call:'both'},{mode:'fate',call:'both'}],
+ roles:['主持老師：叫號、帶大家喊口號','助教：巡場，提醒被炸到的人拿掉標記，用「對獎」核對'],
+ script:[[3,'發卡片，預告今天每一局都有「意外」'],[9,'第 1 局「地雷賓果」：每抽一張前全班喊「不要地雷！」，抽到地雷的人連鄰居標記一起炸掉'],[8,'第 2 局「不賓果」：規則反過來，抽到一定要蓋，先連線的人出局'],[9,'第 3 局「命運賓果」：隨時跳出換位子、交換卡片、送一格的命運卡'],[1,'問大家：哪一局心跳最快？']],
+ indiv:['三局都用可以拿起來的標記物（瓶蓋、圓片），換局時全部清掉','怕被炸的孩子：地雷只炸那一格，不炸鄰居','第 3 局卡片會換人，對獎請直接看孩子手上的卡']},
+{id:'strategy',name:'動腦策略賽',who:'國小中高年級或親子組，4–30 人',time:'35 分鐘',theme:'jobs',size:5,display:'both',hint:false,detect:true,big:false,groups:0,
+ rounds:[{mode:'path',call:'both'},{mode:'flip',call:'both'},{mode:'bonus',call:'both'}],
  roles:['主持老師：叫號、帶討論','助教：對獎'],
- script:[[3,'說明今天比的是「想辦法」，不是運氣'],[10,'第 1 局「開路過河」：只能蓋貼著已蓋格子的，先連到對面的贏'],[12,'第 2 局「翻翻樂」：快連線時可能被翻回去，要沉住氣'],[8,'第 3 局「不賓果」：5×5 可以撐很久，看誰留到最後'],[2,'分享：哪一局最需要動腦？你用了什麼方法？']],
- indiv:['第一次玩的人：個別化設定 4×4 或 3×3','開路過河可以用色筆把路描出來']},
-{id:'warmup',name:'團體課暖身・動起來',who:'6–20 人',time:'12 分鐘',theme:'actions',size:3,display:'both',hint:true,detect:true,big:false,groups:0,
- rounds:[{mode:'rps',call:'none'},{mode:'action',call:'both'}],
- roles:['主持老師：示範、控制時間','助教：協助平衡較弱或不敢找人的孩子'],
- script:[[1,'全體站起來，確認活動範圍'],[5,'第 1 局「猜拳賓果」：走動找人猜拳，贏的人說出動作名稱並蓋一格'],[5,'第 2 局「動作賓果」：回到位置，抽到什麼大家一起做'],[1,'用「深呼吸」三次收尾']],
- indiv:['不會猜拳：改比骰子大小','坐輪椅的孩子：定點等別人來找，動作改上半身版本','感覺敏感的孩子：可以只看不做，一樣能蓋']},
-{id:'icebreak',name:'新團體破冰・認識朋友',who:'8–30 人',time:'25 分鐘',theme:'fruits',size:3,display:'both',hint:false,detect:false,big:true,groups:0,
- rounds:[{mode:'friend',call:'none'},{mode:'coop',call:'both'}],
+ script:[[3,'說明今天比的是「想辦法」，不是運氣'],[10,'第 1 局「開路過河」：只能蓋貼著已蓋格子的，先從一邊連到對面的贏'],[12,'第 2 局「翻翻樂」：抽到的格子和上下左右全部翻面，快連線時可能被翻回去'],[8,'第 3 局「鄰居加碼」：蓋一格再自己選一格加碼，每個人的盤面都不同'],[2,'分享：哪一局最需要動腦？你用了什麼方法？']],
+ indiv:['第一次玩的人：個別化設定 4×4 或 3×3','開路過河用色筆把路描出來','翻翻樂太難時：只翻抽到的那格和右邊一格']},
+{id:'party',name:'表演猜謎派對',who:'社區親子、同樂會，8–40 人',time:'35 分鐘',theme:'animals',size:4,display:'both',hint:false,detect:true,big:false,groups:0,
+ rounds:[{mode:'charades',call:'both'},{mode:'draw',call:'both'},{mode:'team',call:'clue'}],
+ roles:['主持人：操作叫號台、計時','工作人員：帶上台的人偷看題目、對獎','家長：跟孩子一起猜'],
+ script:[[3,'開場：一個家庭一張卡，示範一題比手畫腳'],[11,'第 1 局「比手畫腳」：輪流上台表演動物，不能說話，猜對大家才能蓋'],[11,'第 2 局「你畫我猜」：改成在白板上畫，畫得不像也沒關係'],[8,'第 3 局「紅藍搶答」：全場分兩隊共用投影大卡，聽謎語搶答佔格子'],[2,'票選最佳演員和最有創意的畫']],
+ indiv:['害羞的孩子：跟家長一起上台','每題限 30 秒，猜不出來開放發出聲音','準備白板或海報紙和粗筆']},
+{id:'move',name:'動起來體能場',who:'6–24 人，需要可以走動的空間',time:'30 分鐘',theme:'actions',size:3,display:'both',hint:true,detect:true,big:false,groups:0,
+ rounds:[{mode:'rps',call:'none'},{mode:'wind',call:'both'},{mode:'toss',call:'none'}],
+ roles:['主持老師：示範、控制時間','助教：協助平衡較弱或不敢找人的孩子，幫忙在大卡上佔格子'],
+ script:[[2,'全體站起來，確認活動範圍，約定「用走的」'],[8,'第 1 局「猜拳賓果」：走動找人猜拳，贏的人做出那個動作並蓋一格'],[9,'第 2 局「大風吹賓果」：卡片留在座位上，有抽到的人蓋完就換位子'],[10,'第 3 局「丟沙包賓果」：圖卡排在地上，兩隊輪流丟沙包佔格子'],[1,'深呼吸三次收尾']],
+ indiv:['第 3 局先到「下載／列印」印出叫號圖卡排在地上','坐輪椅的孩子：定點等別人來找，沙包起丟線拉近','不會猜拳：改比骰子大小']},
+{id:'sped',name:'特教班・早療小團體',who:'3–8 位孩子＋1–2 位老師',time:'25 分鐘',theme:'daily',size:3,display:'both',hint:true,detect:true,big:true,groups:0,
+ rounds:[{mode:'toss',call:'none'},{mode:'charades',call:'both'},{mode:'memory',call:'both',batch:2}],
+ roles:['主持老師：操作叫號台、帶動節奏','助教：坐在需要協助的孩子旁邊，協助丟、協助蓋'],
+ script:[[3,'打招呼，拿出 2–3 張大圖卡，一起做刷牙、洗手的動作'],[8,'第 1 局「丟沙包賓果」：圖卡排在地上，輪流丟，丟中說出名稱就佔一格'],[7,'第 2 局「比手畫腳」：老師或孩子表演「刷牙」「穿鞋子」，大家猜'],[6,'第 3 局「記憶賓果」：一次只出 2 張，看完手放頭上，蓋住後才找'],[1,'每個人說一次「我做到了」']],
+ indiv:['丟沙包不分隊：全班同一隊，一起挑戰連成線','表演有困難：老師演、孩子猜，或用指的','記憶賓果太難時，按「再看一次」讓畫面留著']},
+{id:'icebreak',name:'新團體破冰',who:'8–30 人，彼此還不熟',time:'25 分鐘',theme:'fruits',size:3,display:'both',hint:false,detect:true,big:true,groups:0,
+ rounds:[{mode:'friend',call:'none'},{mode:'wind',call:'both'},{mode:'turns',call:'both'}],
  roles:['主持老師：示範怎麼問、怎麼謝謝','助教：陪害羞的孩子一起去問第一個人'],
- script:[[4,'示範問句：「你喜歡吃＿＿嗎？」「謝謝你」'],[12,'第 1 局「找朋友賓果」：拿卡片去問人，對方喜歡就請他簽名，每人只能簽一格'],[7,'第 2 局「合作大賓果」：回到座位，全體一起把投影的大卡蓋滿'],[2,'分享：我發現＿＿也喜歡＿＿']],
- indiv:['不方便走動：改問左右鄰座','還不會寫名字：用貼紙或印章','害羞的孩子可以兩人一組一起問']},
-{id:'emotion',name:'情緒教育小團體',who:'4–12 人',time:'25 分鐘',theme:'emotions',size:3,display:'both',hint:true,detect:true,big:false,groups:0,
- rounds:[{mode:'turns',call:'both'},{mode:'score',call:'clue'}],
- roles:['主持老師：說情境、引導分享','助教：陪伴情緒較容易起伏的孩子'],
- script:[[3,'照鏡子做表情暖身'],[10,'第 1 局「輪流喊」：輪到的人選一個表情，說「我＿＿的時候會＿＿」'],[10,'第 2 局「積分賽」：老師說情境提示，大家找表情；固定抽 12 張，沒有人提早輸'],[2,'每人選一張卡代表今天的心情']],
- indiv:['不想分享的孩子可以只說表情名稱，或用指的','積分賽不比輸贏時，改成全班線數加總，挑戰全班目標','可以上傳孩子自己的表情照當自訂內容']},
-{id:'zhuyin',name:'注音・生字複習',who:'國小低年級全班',time:'20 分鐘',theme:'zhuyin',size:4,display:'pic',hint:false,detect:true,big:false,groups:0,
- rounds:[{mode:'memory',call:'both'},{mode:'team',call:'voice'},{mode:'score',call:'voice'}],
- roles:['老師：叫號、帶念','小老師：在投影大卡上幫忙佔格子'],
- script:[[1,'說明：今天有三種不一樣的複習方式'],[6,'第 1 局「記憶賓果」：一次出現 3 個符號，蓋住後才找'],[7,'第 2 局「紅藍搶答」：只聽聲音，兩隊搶著上台指出符號'],[5,'第 3 局「積分賽」：固定抽 16 張，數自己幾條線'],[1,'全班一起把今天抽到的念一次']],
- indiv:['還在學的孩子：個別化設定「圖＋字」','已熟練的孩子：5×5','換成自己的生字：到「自訂內容」貼上這一課的生字']},
-{id:'elder',name:'社區長者・跨齡共融',who:'10–20 人（長者與孩子混合）',time:'30 分鐘',theme:'festivals',size:4,display:'both',hint:true,detect:true,big:true,groups:0,
- rounds:[{mode:'turns',call:'both'},{mode:'anti',call:'both'}],
+ script:[[3,'示範問句：「你喜歡吃＿＿嗎？」「謝謝你」'],[9,'第 1 局「找朋友賓果」：拿卡片去問人，對方喜歡就請他簽名，每人只能簽一格'],[7,'第 2 局「大風吹賓果」：換一張新卡，有抽到的人蓋完就換位子，坐到新朋友旁邊'],[5,'第 3 局「輪流喊」：輪到的人說「我是＿＿，我要＿＿」，大家一起蓋'],[1,'分享：我發現＿＿也喜歡＿＿']],
+ indiv:['第 1 局用筆簽名，第 2 局起換一張乾淨的卡','不方便走動：改問左右鄰座、卡片往右傳','還不會寫名字：用貼紙或印章']},
+{id:'review',name:'課堂複習搶分賽',who:'全班，任何科目都能換成自己的內容',time:'25 分鐘',theme:'zhuyin',size:4,display:'pic',hint:false,detect:true,big:false,groups:0,
+ rounds:[{mode:'team',call:'voice'},{mode:'memory',call:'both'},{mode:'bomb',call:'voice'}],
+ roles:['老師：出題、帶念','小老師：在投影大卡上幫忙佔格子'],
+ script:[[2,'分成紅、藍兩隊'],[8,'第 1 局「紅藍搶答」：只聽聲音，兩隊搶著上台指出符號，答對佔一格'],[7,'第 2 局「記憶賓果」：一次出現 3 個，蓋住後憑記憶找'],[7,'第 3 局「地雷賓果」：只聽聲音找符號，還要小心地雷'],[1,'全班把今天抽到的念一次']],
+ indiv:['換成自己的內容：到「自訂內容」貼上生字、英文單字、九九乘法答案或安全知識','還在學的孩子：個別化設定「圖＋字」','避免同一人搶答：指定「這一題由 3 號回答」']},
+{id:'elder',name:'長者・跨齡共融',who:'10–20 人（長者與孩子混合）',time:'30 分鐘',theme:'festivals',size:4,display:'both',hint:true,detect:true,big:true,groups:0,
+ rounds:[{mode:'turns',call:'both'},{mode:'draw',call:'both'},{mode:'anti',call:'both'}],
  roles:['主持人：叫號，說話放慢','志工：協助視力或聽力較弱的長者'],
- script:[[5,'開場：請長者分享小時候怎麼過節'],[12,'第 1 局「輪流喊」：長者和孩子一組，輪流選一個節慶喊出來，順便說一個回憶'],[10,'第 2 局「不賓果」：抽到一定要蓋，看哪一組最晚連線'],[3,'頒獎、合照']],
- indiv:['視力較弱的長者：大字＋只有字','孩子和長者兩兩一組共用一張卡','「輪流喊」就是長輩熟悉的傳統賓果玩法，容易上手']},
-{id:'safety',name:'安全教育宣導',who:'全班或社區講座',time:'20 分鐘',theme:'safety',size:4,display:'both',hint:false,detect:true,big:false,groups:0,
- rounds:[{mode:'team',call:'clue'},{mode:'bonus',call:'both'}],
- roles:['講師：說情境、帶討論','助教：在投影大卡上佔格子、對獎'],
- script:[[2,'問大家：「遇到危險可以找誰？」'],[10,'第 1 局「紅藍搶答」：講師說情境提示，兩隊搶答，答對再追問「你會怎麼做？」'],[6,'第 2 局「鄰居加碼」：每人一張卡快速複習，蓋一格再加碼一格'],[2,'一起背 119、110']],
- indiv:['年紀小的孩子：3×3','容易焦慮的孩子：避開火災、地震類，可在自訂內容刪掉']},
-{id:'hunt',name:'社區戶外尋寶',who:'分 4 組，每組 1 位大人',time:'45 分鐘',theme:'community',size:3,display:'both',hint:false,detect:false,big:false,groups:4,
- rounds:[{mode:'hunt',call:'none'}],
+ script:[[4,'開場：長者和孩子兩兩一組，共用一張卡'],[10,'第 1 局「輪流喊」：每組輪流選一個節慶喊出來，長者順便說一個回憶'],[10,'第 2 局「你畫我猜」：長者畫、孩子猜，下一題交換'],[5,'第 3 局「不賓果」：抽到一定要蓋，看哪一組最晚連線'],[1,'合照']],
+ indiv:['視力較弱的長者：大字＋只有字','「輪流喊」是長輩熟悉的傳統玩法，放第一局最容易上手','不方便上台：坐在位子上畫在小白板舉起來']},
+{id:'emotion',name:'情緒教育小團體',who:'4–12 人',time:'25 分鐘',theme:'emotions',size:3,display:'both',hint:true,detect:true,big:false,groups:0,
+ rounds:[{mode:'charades',call:'both'},{mode:'fate',call:'clue'}],
+ roles:['主持老師：說情境、引導分享','助教：陪伴情緒較容易起伏的孩子'],
+ script:[[3,'照鏡子做表情暖身'],[10,'第 1 局「比手畫腳」：上台只用臉和身體演出一種情緒，大家猜是哪個表情'],[10,'第 2 局「命運賓果」：老師說情境提示找表情；跳出命運卡時，順便問「卡片被換走，你現在是什麼心情？」'],[2,'每人選一張卡代表今天的心情']],
+ indiv:['不想上台的孩子可以在座位上演，或只負責猜','容易因為卡片被換走而生氣的孩子：先預告，並把這當成練習的機會','可以上傳孩子自己的表情照當自訂內容']},
+{id:'hunt',name:'戶外尋寶任務',who:'分 4 組，每組 1 位大人',time:'50 分鐘',theme:'community',size:3,display:'both',hint:false,detect:false,big:false,groups:4,
+ rounds:[{mode:'hunt',call:'none'},{mode:'charades',call:'both'}],
  roles:['帶隊老師：說明範圍、時間與集合點','每組 1 位大人：陪同、拍照記錄、注意安全'],
- script:[[5,'出發前：發卡片，說明找到就蓋（或拍照）、集合時間'],[30,'分組在社區或公園尋寶'],[10,'回來分享：每組說說找到哪些地方，用賓果榜記錄']],
+ script:[[5,'出發前：發卡片，說明找到就蓋（或拍照）、集合時間'],[30,'第 1 局「尋寶賓果」：分組在社區或公園找卡片上的地方'],[13,'第 2 局「比手畫腳」：回到教室，各組演出剛剛找到的地方在做什麼，其他組猜'],[2,'用賓果榜記錄各組成果']],
  indiv:['每組卡片可以設不同大小','行動不便：改在室內看社區照片尋寶']}
 ];
 
@@ -669,7 +670,8 @@ if(!Array.isArray(S.rounds)||!S.rounds.length)S.rounds=[{mode:S.mode||'line',cal
 if(S.ri>=S.rounds.length)S.ri=0;
 let custom=store.get('bingo.custom',{name:'',items:[]}); if(!custom||!Array.isArray(custom.items))custom={name:'',items:[]};
 let roster=store.get('bingo.roster',[]); if(!Array.isArray(roster))roster=[];
-let batch=[], memShow=false, memT=null;
+let batch=[], memShow=false, memT=null, bombs=new Set(), fateEv=null, lastFate=-1, peekOn=false, peekT=null;
+const FATES=[{e:'💨',n:'大風吹',d:'全部的人往右移一個位子，卡片和標記留在桌上！'},{e:'🔄',n:'交換卡',d:'跟旁邊的人交換卡片，標記留在卡片上！'},{e:'🎁',n:'禮物卡',d:'每個人在自己的卡片上任選一格蓋上！'},{e:'🌀',n:'龍捲風',d:'每個人自己選一個標記拿掉！'},{e:'👑',n:'國王卡',d:'國王指定一個圖案，大家卡片上有的都可以蓋！',pick:1},{e:'✌️',n:'猜拳卡',d:'跟旁邊的人猜拳，贏的人多蓋一格！'}];
 let cards=[], drawn=[], current=null, revealed=false, autoTimer=null, twiceT=null, board=[], picked=[], pickedName='', knownWins=new Set();
 let IMGS=new Set();
 const save=()=>store.set('bingo.s',S);
@@ -770,6 +772,7 @@ function renderInfo(){
 function autoMarks(card){
   const n=card.n,ru=rule(),s=new Set();
   if(ru==='flip'){drawn.forEach(id=>{const i=card.items.indexOf(id);if(i<0)return;[i,...nb(i,n)].forEach(j=>{if(card.items[j]===null)return;s.has(j)?s.delete(j):s.add(j)})});return s}
+  if(ru==='bomb'){drawn.forEach(id=>{const i=card.items.indexOf(id);if(i<0)return;if(bombs.has(id))[i,...nb(i,n)].forEach(j=>s.delete(j));else s.add(i)});return s}
   if(ru==='path'){const fr=card.items.indexOf(null);drawn.forEach(id=>{const i=card.items.indexOf(id);if(i<0)return;if((fr<0&&!s.size)||nb(i,n).some(j=>s.has(j)||j===fr))s.add(i)});return s}
   const ds=new Set(drawn);card.items.forEach((id,ci)=>{if(id!==null&&ds.has(id))s.add(ci)});return s;
 }
@@ -825,7 +828,7 @@ function confetti(){
   let t=0;(function f(){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.1;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(++t<160)requestAnimationFrame(f);else{ctx.clearRect(0,0,cv.width,cv.height);cv.hidden=true}})();
 }
 function addBoard(i){if(board.some(b=>b.i===i))return;board.push({i,at:drawn.length});renderBoard()}
-function detectList(){if(rule()==='team')return [];return cards.map((c,i)=>({c,i,ok:winCells(c,autoMarks(c),true).size>0})).filter(x=>x.ok&&!board.some(b=>b.i===x.i))}
+function detectList(){if(rule()==='team'||rule()==='fate')return [];return cards.map((c,i)=>({c,i,ok:winCells(c,autoMarks(c),true).size>0})).filter(x=>x.ok&&!board.some(b=>b.i===x.i))}
 function renderBoard(){
   const ru=rule(),anti=ru==='anti';
   $('#boardTitle').textContent=anti?'出局名單':ru==='score'?'積分榜':'賓果榜';
@@ -856,6 +859,8 @@ function openVerify(i){
     else if(ru==='bonus'){verdict=ok?'✅ 有可能賓果':'還不可能賓果';note=`星號是<b>已抽到</b>的格子。每個星號可以讓孩子在它的上下左右多蓋一格，請看孩子加碼的格子是不是都貼著星號。`;if(!ok)act='<p class="warn">就算每次都加碼在最好的位置，目前也還連不成一條線。</p>'}
     else if(ru==='flip'){verdict=ok?'✅ 符合賓果':'還沒連成線';note=`星號是照抽卡順序<b>一張一張翻面</b>後，現在應該蓋著的格子。`}
     else if(ru==='path'){verdict=ok?'✅ 路通到對面了':'路還沒通到對面';note=`星號是照「只能蓋貼著已蓋格子」的規則，現在應該蓋著的格子。沒有免費格時，第一個抽到的格子是起點。`}
+    else if(ru==='bomb'){verdict=ok?'✅ 符合賓果':'還沒連成線';note=`星號是扣掉<b>被地雷炸掉</b>的格子後，現在應該蓋著的格子。這一局已經炸了 ${drawn.filter(id=>bombs.has(id)).length} 顆地雷。`}
+    else if(ru==='fate'){verdict='請直接看孩子手上的卡';note='命運卡會換位子、交換卡片、送格子，系統沒辦法推算盤面。有人喊賓果時，直接看他手上的卡有沒有連成線。';act=on?'<span class="chip a">已在賓果榜</span>':`<button class="btn pri" id="vAdd">確認賓果，加入賓果榜</button>`}
     else if(ru==='team'){const w=winCells(c,mk,true);verdict=w.team?`✅ ${w.team==='r'?'紅隊':'藍隊'}連成一條線`:'兩隊都還沒連線';note='依照大卡上兩隊佔的格子判斷。';act=''}
     $('#vBox').innerHTML=`<div>${cardHTML(c,k,'verify')}</div><div class="field" style="gap:10px"><div class="verdict">${verdict}</div><p class="note" style="margin:0">${note}</p>${act}</div>`;
     const a=$('#vAdd');if(a)a.onclick=()=>{closeModal();announce(k)}};
@@ -887,29 +892,35 @@ function tile(it){return (it.img?imgTag(it):it.e?`<span class="e">${esc(it.e)}</
 function renderStage(){
   const p=pool(),st=$('#stage'),m=mode(),cs=callStyle(),ru=rule();
   const lim=ru==='score'?scoreLimit():p.length;
-  const head=`<span class="count">已抽 ${drawn.length} ／ ${ru==='score'?'本局':'共'} ${lim}</span><span class="rnd">第 ${S.ri+1}/${S.rounds.length} 局・${esc(m.name)}</span><button class="btn sm fs" id="fsBtn">投影全螢幕</button>`;
-  const pick=pickedName?`<div class="pick">🙋 ${ru==='turns'?'輪到':'請'} ${esc(pickedName)}${ru==='turns'?' 選一格喊出來':''}</div>`:'';
+  const bl=ru==='bomb'&&bombs.size?`・地雷剩 ${[...bombs].filter(id=>!drawn.includes(id)).length} 顆`:'';
+  const head=`<span class="count">已抽 ${drawn.length} ／ ${ru==='score'?'本局':'共'} ${lim}${bl}</span><span class="rnd">第 ${S.ri+1}/${S.rounds.length} 局・${esc(m.name)}</span><button class="btn sm fs" id="fsBtn">投影全螢幕</button>`;
+  const pick=pickedName?`<div class="pick">${ru==='secret'?'🎭':'🙋'} ${ru==='turns'?'輪到':'請'} ${esc(pickedName)}${ru==='turns'?' 選一格喊出來':ru==='secret'?' 上台'+m.verb:fateEv&&fateEv.pick?' 當國王':''}</div>`:'';
   const rl=m.short?`<p style="max-width:44ch;margin:0;font-weight:700">${esc(m.short)}</p>`:'';
   let body;
   if(ru==='turns'){
     body=(current?`<div class="name">喊了：${esc(current.t)}</div>`:`<div class="name">輪流喊</div>${rl}`)+
      `<p class="hidden-ans" style="margin:0">輪到的人喊出一個圖案後，老師在下面點那個圖案做記錄</p><div class="picker">${p.map(it=>`<button data-pickid="${it.id}"${drawn.includes(it.id)?' disabled':''}>${tile(it)}</button>`).join('')}</div>
      <div class="controls"><button class="btn" data-act="pick">換一位</button>${current?'<button class="btn" data-act="say">再念一次</button>':''}<button class="btn" data-act="next">跳過，幫忙抽一張</button></div>`;
+  } else if(fateEv){
+    body=`<div class="big" aria-hidden="true">${fateEv.e}</div><div class="name">命運卡：${fateEv.n}</div><div class="clue">${esc(fateEv.d)}</div><div class="controls"><button class="btn pri xl" data-act="next">做完了，抽下一張</button><button class="btn" data-act="pick">抽一位</button></div>`;
   } else if(!current){
     body=m.call==='none'
       ?`<div class="name">「${esc(m.name)}」不用叫號</div><p class="clue" style="font-weight:500">${esc(m.noneMsg||'帶著卡片去找找看！回來後用右邊的賓果榜記錄。')}</p><div class="controls"><button class="btn pri xl" data-act="next">還是抽一張</button></div>`
       :`<div class="name">準備好了嗎？</div>${rl}<p class="hidden-ans">主題：${esc(poolName())}・叫號方式：${CALLS[cs]}${ru==='score'?`・這一局共抽 ${lim} 張`:''}</p><p style="max-width:40ch;margin:0">${esc(m.lead)}</p><div class="controls"><button class="btn pri xl" data-act="next">${ru==='memory'?'抽第一組':'抽第一張'}</button></div>`;
   } else {
     const it=current,show=revealed||cs==='both';let mid='';
-    if(ru==='memory')mid=(memShow||revealed)?`<div class="batch">${batch.map(x=>`<div>${bigPic(x)}<span>${esc(x.t)}</span></div>`).join('')}</div>${memShow?`<div class="timer"><i style="animation-duration:${m.secs||6}s"></i></div><div class="prompt">先看清楚，手放頭上，還不能蓋！</div>`:''}`:`<div class="big" aria-hidden="true">🙈</div><div class="name">蓋起來了！</div><div class="prompt">剛剛有哪 ${batch.length} 個？憑記憶找出來蓋上</div>`;
+    const boom=ru==='bomb'&&bombs.has(it.id);
+    if(ru==='secret')mid=revealed?bigPic(it)+`<div class="name">${esc(it.t)}</div>`:peekOn?bigPic(it)+`<div class="name">${esc(it.t)}</div><div class="prompt">只有上台的人可以看，3 秒後藏起來！</div>`:`<div class="big" aria-hidden="true">🤫</div><div class="name hidden-ans">題目藏起來了</div><div class="prompt">其他人閉上眼睛，再按「給上台的人看」。用${m.verb}的，不能說話！</div>`;
+    else if(boom)mid=`<div class="name" style="color:var(--coral)">💥 地雷！</div>`+bigPic(it)+`<div class="name">${esc(it.t)}</div><div class="prompt">有這一格的人：這格不能蓋，它上下左右的標記也炸掉！沒有的人安全</div>`;
+    else if(ru==='memory')mid=(memShow||revealed)?`<div class="batch">${batch.map(x=>`<div>${bigPic(x)}<span>${esc(x.t)}</span></div>`).join('')}</div>${memShow?`<div class="timer"><i style="animation-duration:${m.secs||6}s"></i></div><div class="prompt">先看清楚，手放頭上，還不能蓋！</div>`:''}`:`<div class="big" aria-hidden="true">🙈</div><div class="name">蓋起來了！</div><div class="prompt">剛剛有哪 ${batch.length} 個？憑記憶找出來蓋上</div>`;
     else if(cs==='both')mid=bigPic(it)+`<div class="name">${esc(it.t)}</div>`;
     else if(cs==='picture')mid=bigPic(it)+(revealed?`<div class="name">${esc(it.t)}</div>`:`<div class="name hidden-ans">這是什麼？</div>`);
     else if(cs==='voice')mid=revealed?bigPic(it)+`<div class="name">${esc(it.t)}</div>`:`<div class="big" aria-hidden="true">🔊</div><div class="name hidden-ans">仔細聽…</div>`;
     else mid=`<div class="clue">「${esc(it.c||('找找看：'+it.t))}」</div>`+(revealed?bigPic(it)+`<div class="name">${esc(it.t)}</div>`:`<div class="big" aria-hidden="true">❓</div>`);
     const left=lim-drawn.length;
-    body=mid+(m.prompt&&ru!=='memory'?`<div class="prompt">${esc(m.prompt)}</div>`:'')+(ru==='score'?`<div class="prompt">還剩 ${Math.max(0,left)} 張</div>`:'')+(autoTimer?`<div class="timer"><i style="animation-duration:${+S.auto}s"></i></div>`:'')+
+    body=mid+(m.prompt&&ru!=='memory'&&!boom?`<div class="prompt">${esc(m.prompt)}</div>`:'')+(ru==='score'?`<div class="prompt">還剩 ${Math.max(0,left)} 張</div>`:'')+(autoTimer?`<div class="timer"><i style="animation-duration:${+S.auto}s"></i></div>`:'')+
      `<div class="controls">${left>0?`<button class="btn pri xl" data-act="next">${ru==='memory'?'抽下一組':'抽下一張'}</button>`:`<button class="btn sun xl" data-act="reset">${ru==='score'?'這一局結束！重來':'全部抽完！重來這一局'}</button>`}
-      ${ru==='memory'?(memShow||revealed?'':`<button class="btn" data-act="reveal">再看一次</button>`):`<button class="btn" data-act="say">再念一次</button>${show?'':`<button class="btn" data-act="reveal">顯示答案</button>`}`}<button class="btn" data-act="pick">抽一位</button></div>`;
+      ${ru==='secret'?(revealed?'':`<button class="btn" data-act="peek">給上台的人看</button><button class="btn sun" data-act="reveal">猜對了，公布答案</button>`):ru==='memory'?(memShow||revealed?'':`<button class="btn" data-act="reveal">再看一次</button>`):`<button class="btn" data-act="say">再念一次</button>${show?'':`<button class="btn" data-act="reveal">顯示答案</button>`}`}<button class="btn" data-act="pick">${ru==='secret'?'換一位':'抽一位'}</button></div>`;
   }
   st.innerHTML=head+pick+body;
   $('#fsBtn').onclick=toggleFS;
@@ -918,31 +929,36 @@ function renderStage(){
 function toggleFS(){try{if(document.fullscreenElement)document.exitFullscreen();else{const r=$('#view-call').requestFullscreen?.();r&&r.catch(()=>toast('這個環境不支援全螢幕，可以用瀏覽器的全螢幕功能'))}}catch(e){toast('這個環境不支援全螢幕')}}
 function renderHist(){
   const p=pool();$('#histCount').textContent=`${drawn.length} 張`;
-  $('#hist').innerHTML=drawn.length?drawn.slice().reverse().map((id,k)=>{const it=p[id];if(!it)return '';return `<div class="${k===0?'last':''}">${it.img?imgTag(it):`<span class="e">${esc(it.e||'・')}</span>`}${esc(it.t)}</div>`}).join(''):'<p class="note" style="grid-column:1/-1;margin:0">還沒抽卡。</p>';
+  $('#hist').innerHTML=drawn.length?drawn.slice().reverse().map((id,k)=>{const it=p[id];if(!it)return '';return `<div class="${k===0?'last':''}">${it.img?imgTag(it):`<span class="e">${esc(it.e||'・')}</span>`}${bombs.has(id)?'💥':''}${esc(it.t)}</div>`}).join(''):'<p class="note" style="grid-column:1/-1;margin:0">還沒抽卡。</p>';
 }
 function drawNext(){
   const p=pool(),rest=p.filter(x=>!drawn.includes(x.id)),ru=rule();
   if(!rest.length){stopAuto();toast('全部都抽完了！');return}
   if(ru==='score'&&drawn.length>=scoreLimit()){stopAuto();toast('這一局的張數抽完了，看右邊的積分榜');return}
-  callItems(shuffle(rest).slice(0,ru==='memory'?(round().batch||mode().batch||3):1));
+  if(ru==='fate'&&drawn.length>=2&&!fateEv&&Math.random()<0.32){let k;do{k=Math.floor(Math.random()*FATES.length)}while(k===lastFate);lastFate=k;fateEv=FATES[k];pickedName='';if(fateEv.pick)nextTurn();stopAuto();renderStage();speak('命運卡，'+fateEv.n+'！'+fateEv.d);return}
+  let cand=rest;
+  if(ru==='bomb'){if(!drawn.length)bombs=new Set(shuffle(p).slice(0,Math.max(2,Math.round(p.length/7))).map(x=>x.id));if(drawn.length<3){const safe=rest.filter(x=>!bombs.has(x.id));if(safe.length)cand=safe}}
+  callItems(shuffle(cand).slice(0,ru==='memory'?(round().batch||mode().batch||3):1));
 }
 function callItems(list){
   const ru=rule();batch=list;current=list[list.length-1];list.forEach(x=>drawn.push(x.id));revealed=false;pickedName='';
   clearTimeout(memT);memShow=ru==='memory';
   if(memShow)memT=setTimeout(()=>{memShow=false;if(S.view==='call')renderStage()},(mode().secs||6)*1000);
-  if(ru==='turns')nextTurn();
-  renderStage();renderHist();const t=ru==='memory'?list.map(x=>x.t).join('、'):sayText(current);speak(t);
-  clearTimeout(twiceT);if(S.twice&&ru!=='memory')twiceT=setTimeout(()=>speak(t),4000);
+  fateEv=null;peekOn=false;clearTimeout(peekT);
+  if(ru==='turns'||ru==='secret')nextTurn();
+  const boom=ru==='bomb'&&bombs.has(current.id);
+  renderStage();renderHist();const t=ru==='memory'?list.map(x=>x.t).join('、'):ru==='secret'?`請 ${pickedName} 上台`:boom?'地雷！'+current.t:sayText(current);speak(t);
+  clearTimeout(twiceT);if(S.twice&&ru!=='memory'&&ru!=='secret')twiceT=setTimeout(()=>speak(t),4000);
   if(S.hint)renderCards();renderBoard();checkNewWins();
   if(ru==='score'&&drawn.length>=scoreLimit()&&cards.length){stopAuto();const rk=cards.map((c,i)=>({i,...scoreOf(c)})).sort((a,b)=>b.lines-a.lines||b.cells-a.cells),top=rk.filter(x=>x.lines===rk[0].lines&&x.cells===rk[0].cells);setTimeout(()=>celebrate(top.map(x=>nameOf(x.i)).join('、')+`（${rk[0].lines} 條線）`,'score'),900)}
 }
 function nextTurn(){const all=people();let left=all.filter(x=>!picked.includes(x));if(!left.length){picked=[];left=all}pickedName=left[0];picked.push(pickedName);renderPickLeft()}
-function resetRound(){stopAuto();clearTimeout(memT);memShow=false;batch=[];drawn=[];current=null;revealed=false;pickedName='';picked=[];board=[];knownWins=new Set();cards.forEach(c=>{c.marked.clear();c.team={};c.won=false});if(rule()==='turns')nextTurn();renderStage();renderHist();renderCards();renderBoard()}
+function resetRound(){stopAuto();clearTimeout(memT);clearTimeout(peekT);memShow=false;peekOn=false;fateEv=null;bombs=new Set();batch=[];drawn=[];current=null;revealed=false;pickedName='';picked=[];board=[];knownWins=new Set();cards.forEach(c=>{c.marked.clear();c.team={};c.won=false});if(rule()==='turns')nextTurn();renderStage();renderHist();renderCards();renderBoard()}
 function startAuto(){stopAuto();autoTimer=setInterval(drawNext,(+S.auto||12)*1000);$('#autoBtn').textContent='暫停自動抽卡';drawNext()}
 function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null}const b=$('#autoBtn');if(b)b.textContent='自動抽卡'}
 $('#stage').addEventListener('click',e=>{const pk=e.target.closest('[data-pickid]');if(pk){const it=pool().find(x=>String(x.id)===pk.dataset.pickid);if(it&&!drawn.includes(it.id))callItems([it]);return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
-  if(a==='next')drawNext();else if(a==='reset')resetRound();else if(a==='say'&&current)speak(sayText(current),true);else if(a==='reveal'){revealed=true;renderStage();if(current)speak(rule()==='memory'?batch.map(x=>x.t).join('、'):current.t,true)}else if(a==='pick')pickOne()});
+  if(a==='next')drawNext();else if(a==='reset')resetRound();else if(a==='say'&&current)speak(sayText(current),true);else if(a==='peek'){peekOn=true;renderStage();clearTimeout(peekT);peekT=setTimeout(()=>{peekOn=false;if(S.view==='call')renderStage()},3000)}else if(a==='reveal'){revealed=true;renderStage();if(current)speak(rule()==='memory'?batch.map(x=>x.t).join('、'):current.t,true)}else if(a==='pick')pickOne()});
 $('#autoBtn').onclick=()=>autoTimer?stopAuto():startAuto();
 $('#resetCall').onclick=resetRound;
 function gotoRound(k){
